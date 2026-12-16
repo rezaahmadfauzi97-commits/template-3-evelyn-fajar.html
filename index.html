@@ -16,7 +16,7 @@ img,video{max-width:100%}
 .divider-light{width:50px;height:1px;background:rgba(255,255,255,.4);margin:28px auto}
 .btn-gold{display:inline-block;background:#EDEDED;color:#0E0E0E;padding:11px 28px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px}
 .btn-outline{display:inline-block;background:transparent;color:#EDEDED;padding:10px 26px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px;border:1px solid #EDEDED}
-#cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 36px;transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity 1.2s ease;background:#000}
+#cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 36px;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.6s ease;background:#000}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
 .cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .cover-img-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -84,32 +84,32 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 .gift-card p{font-size:13px;line-height:1.6;color:#bbb;margin:6px 0}
 .copy-btn{background:#EDEDED;color:#000;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:12px;cursor:pointer;width:100%;margin-top:8px}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:100px;background:#EDEDED;color:#000;border:1px solid #fff;font-size:18px;cursor:pointer}
-/* === ANIMASI SUPER LEMBUT - 2 DETIK === */
-@keyframes dropDown{from{opacity:0;transform:translateY(-70px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes riseUp{from{opacity:0;transform:translateY(70px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes slideLeft{from{opacity:0;transform:translateX(-90px);filter:blur(6px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
-@keyframes slideRight{from{opacity:0;transform:translateX(90px);filter:blur(6px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
-@keyframes zoomIn{from{opacity:0;transform:scale(.85);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
-@keyframes fadeIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
-.anim-down{animation:dropDown 2s cubic-bezier(.22,1,.36,1) both}
-.anim-up{animation:riseUp 2s cubic-bezier(.22,1,.36,1) both}
-.anim-left{animation:slideLeft 2s cubic-bezier(.22,1,.36,1) both}
-.anim-right{animation:slideRight 2s cubic-bezier(.22,1,.36,1) both}
-.anim-zoom{animation:zoomIn 2s cubic-bezier(.22,1,.36,1) both}
-.anim-fade{animation:fadeIn 2.2s ease both}
-.d1{animation-delay:.3s}.d2{animation-delay:.9s}.d3{animation-delay:1.5s}.d4{animation-delay:2.1s}.d5{animation-delay:2.7s}
+/* === ANIMASI SUPER SLOW - 3 DETIK === */
+@keyframes dropDown{from{opacity:0;transform:translateY(-80px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes riseUp{from{opacity:0;transform:translateY(80px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-100px);filter:blur(8px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(100px);filter:blur(8px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.anim-down{animation:dropDown 3s cubic-bezier(.22,1,.36,1) both}
+.anim-up{animation:riseUp 3s cubic-bezier(.22,1,.36,1) both}
+.anim-left{animation:slideLeft 3s cubic-bezier(.22,1,.36,1) both}
+.anim-right{animation:slideRight 3s cubic-bezier(.22,1,.36,1) both}
+.anim-zoom{animation:zoomIn 3s cubic-bezier(.22,1,.36,1) both}
+.anim-fade{animation:fadeIn 3.2s ease both}
+.d1{animation-delay:.5s}.d2{animation-delay:1.4s}.d3{animation-delay:2.3s}.d4{animation-delay:3.2s}.d5{animation-delay:4.1s}
 .a-fade{opacity:0}
-.a-fade.show{animation:fadeIn 2.2s cubic-bezier(.22,1,.36,1) both}
+.a-fade.show{animation:fadeIn 3.2s cubic-bezier(.22,1,.36,1) both}
 .a-up{opacity:0}
-.a-up.show{animation:riseUp 2s cubic-bezier(.22,1,.36,1) both}
+.a-up.show{animation:riseUp 3s cubic-bezier(.22,1,.36,1) both}
 .a-left{opacity:0}
-.a-left.show{animation:slideLeft 2s cubic-bezier(.22,1,.36,1) both}
+.a-left.show{animation:slideLeft 3s cubic-bezier(.22,1,.36,1) both}
 .a-right{opacity:0}
-.a-right.show{animation:slideRight 2s cubic-bezier(.22,1,.36,1) both}
+.a-right.show{animation:slideRight 3s cubic-bezier(.22,1,.36,1) both}
 .a-zoom{opacity:0}
-.a-zoom.show{animation:zoomIn 2s cubic-bezier(.22,1,.36,1) both}
+.a-zoom.show{animation:zoomIn 3s cubic-bezier(.22,1,.36,1) both}
 .a-down{opacity:0}
-.a-down.show{animation:dropDown 2s cubic-bezier(.22,1,.36,1) both}
+.a-down.show{animation:dropDown 3s cubic-bezier(.22,1,.36,1) both}
 </style>
 </head>
 <body class="locked">
@@ -133,24 +133,25 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<div class="opening">
-<img class="cover-img-fallback" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800">
-<video class="opening-video" autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="opening-overlay"></div>
-<div class="opening-content">
+<!-- OPENING + AYAT AL-QURAN = 1 BACKGROUND VIDEO GEDE! -->
+<div class="vid-sec" style="padding:0;min-height:100svh;display:flex;align-items:flex-end">
+<video autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"><source src="video.mp4" type="video/mp4"></video>
+<div class="vid-overlay" style="background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.82) 75%,rgba(0,0,0,.95) 100%)"></div>
+<div class="vid-inner" style="width:100%;padding:0 24px 40px">
+<div class="opening-content" style="padding:0">
 <p class="small-label a-down">THE WEDDING OF</p>
 <h2 class="a-zoom">EVELYN & FAJAR</h2>
 <p class="date2 a-fade">JUMAT, 25 APRIL 2025</p>
 <p class="quote a-up">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <p class="a-fade" style="font-size:11px;letter-spacing:2px;color:#B8A88A;margin-top:10px">Q.S. Ar-Rum: 21</p>
 </div>
-</div>
-
-<div class="quote-box a-fade">
-<p>"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+<div class="divider-light"></div>
+<div class="quote-box a-fade" style="padding:0">
+<p style="font-size:19px">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <b>Q.S. Ar-Rum: 21</b>
-<div class="divider"></div>
-<p style="font-size:13px;font-family:'Inter',sans-serif;font-style:normal;color:#aaa">Dua hati yang dipertemukan bukan karena kebetulan, tapi karena Allah sudah menuliskan nama kita di langit yang sama.</p>
+<p style="font-size:13px;font-family:'Inter',sans-serif;font-style:normal;color:#ddd;margin-top:14px">Dua hati yang dipertemukan bukan karena kebetulan, tapi karena Allah sudah menuliskan nama kita di langit yang sama.</p>
+</div>
+</div>
 </div>
 
 <div class="couple-full a-left">
@@ -180,7 +181,6 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
 <div class="vid-overlay"></div>
 <div class="vid-inner">
-
 <div class="save-box a-down" style="padding:0">
 <p class="small-label">SAVE THE DATE</p>
 <h3 style="margin-top:8px">Save The Date</h3>
@@ -193,9 +193,7 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 <a class="btn-gold" href="#" onclick="alert('Tanggal tersimpan!');return false">SIMPAN TANGGAL</a>
 </div>
-
 <div class="divider-light"></div>
-
 <div class="event a-left" style="padding:0">
 <p class="label">SAVE OUR DATE</p>
 <div class="title">AKAD</div>
@@ -205,9 +203,7 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="addr">Rutamara, Kota, Megamendung, Bogor Regency,<br>West Java 16770</div>
 <a class="btn-outline" href="https://maps.google.com/?q=Rutamara+Bogor" target="_blank">GOOGLE MAPS</a>
 </div>
-
 <div class="divider-light"></div>
-
 <div class="event a-right" style="padding:0">
 <p class="label">SAVE OUR DATE</p>
 <div class="title">RESEPSI</div>
@@ -217,9 +213,7 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="addr">Rutamara, Kota, Megamendung, Bogor Regency,<br>West Java 16770</div>
 <a class="btn-outline" href="https://maps.google.com/?q=Rutamara+Bogor" target="_blank">GOOGLE MAPS</a>
 </div>
-
 <div class="divider-light"></div>
-
 <div class="dress a-up" style="padding:0">
 <p class="small-label">DRESSCODE</p>
 <h3 style="margin-top:8px;font-family:'Playfair Display',serif;font-size:28px;color:#fff">Dresscode</h3>
@@ -227,7 +221,6 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="dots"><span></span><span></span></div>
 <p style="font-size:11px;letter-spacing:2px;color:#B8A88A">HITAM • PUTIH</p>
 </div>
-
 </div>
 </div>
 
