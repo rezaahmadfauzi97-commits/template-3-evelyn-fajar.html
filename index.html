@@ -13,6 +13,7 @@ body.locked{overflow:hidden}
 img,video{max-width:100%}
 .small-label{font-size:10px;letter-spacing:3px;font-weight:700;color:#B8A88A}
 .divider{width:50px;height:1px;background:#B8A88A;margin:16px auto}
+.divider-light{width:50px;height:1px;background:rgba(255,255,255,.4);margin:28px auto}
 .btn-gold{display:inline-block;background:#EDEDED;color:#0E0E0E;padding:11px 28px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px}
 .btn-outline{display:inline-block;background:transparent;color:#EDEDED;padding:10px 26px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px;border:1px solid #EDEDED}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 36px;transition:transform 1s ease,opacity 1s ease;background:#000}
@@ -49,26 +50,22 @@ img,video{max-width:100%}
 .couple-full .info .name{font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin:6px 0;line-height:1.1}
 .couple-full .info .parent{font-size:12px;line-height:1.6;color:#ccc}
 .couple-full .info .ig{display:inline-block;background:#EDEDED;color:#000;font-size:11px;font-weight:700;padding:6px 14px;border-radius:100px;margin-top:10px}
-/* VIDEO BACKGROUND UNTUK SEMUA SECTION */
-.vid-sec{position:relative;overflow:hidden;padding:40px 22px;text-align:center}
+.vid-sec{position:relative;overflow:hidden;padding:44px 22px;text-align:center}
 .vid-sec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .vid-sec .vid-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.72)}
 .vid-sec .vid-inner{position:relative;z-index:2}
-.save-box{padding:36px 22px;text-align:center}
 .save-box h3{font-family:'Playfair Display',serif;font-size:30px;color:#fff}
 .save-box .desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;line-height:1.6;color:#ddd;margin:14px 0}
 .save-count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
 .save-count div{border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:12px 0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .save-count b{font-size:26px;display:block;color:#fff;line-height:1}
 .save-count span{font-size:10px;letter-spacing:1px;color:#B8A88A}
-.event{padding:10px 22px 26px;text-align:center}
 .event .label{font-size:10px;letter-spacing:3px;color:#B8A88A}
 .event .title{font-family:'Playfair Display',serif;font-size:32px;margin:6px 0;color:#fff}
 .event .date{font-size:12px;font-weight:700;letter-spacing:1px}
 .event .time{font-size:12px;color:#ddd;margin-top:4px}
 .event .place{font-family:'Playfair Display',serif;font-size:17px;margin-top:10px;color:#fff}
 .event .addr{font-size:12px;line-height:1.6;color:#ccc;margin-top:6px}
-.dress{padding:32px 22px;text-align:center}
 .dress .dots{display:flex;justify-content:center;gap:12px;margin:16px 0}
 .dress .dots span{width:34px;height:34px;border-radius:100px;border:1px solid #fff;display:block}
 .dress .dots span:first-child{background:#000}
@@ -156,11 +153,13 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<!-- SAVE THE DATE - VIDEO BACKGROUND -->
+<!-- SAVE THE DATE + AKAD + RESEPSI = 1 BACKGROUND VIDEO GEDE! -->
 <div class="vid-sec a-up">
 <video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
 <div class="vid-overlay"></div>
-<div class="vid-inner save-box" style="padding:0">
+<div class="vid-inner">
+
+<div class="save-box" style="padding:0">
 <p class="small-label">SAVE THE DATE</p>
 <h3 style="margin-top:8px">Save The Date</h3>
 <p class="desc">"Pernikahan adalah ibadah, dan setiap ibadah itu bermakna ketika kita menjalaninya dengan penuh cinta dan keikhlasan. Kami mengundangmu untuk menjadi saksi atas janji suci kami."</p>
@@ -172,13 +171,10 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 <a class="btn-gold" href="#" onclick="alert('Tanggal tersimpan!');return false">SIMPAN TANGGAL</a>
 </div>
-</div>
 
-<!-- AKAD - VIDEO BACKGROUND -->
-<div class="vid-sec a-up">
-<video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="vid-overlay"></div>
-<div class="vid-inner event" style="padding:0">
+<div class="divider-light"></div>
+
+<div class="event" style="padding:0">
 <p class="label">SAVE OUR DATE</p>
 <div class="title">AKAD</div>
 <div class="date">JUMAT, 25 APRIL 2025</div>
@@ -187,15 +183,10 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="addr">Rutamara, Kota, Megamendung, Bogor Regency,<br>West Java 16770</div>
 <a class="btn-outline" href="https://maps.google.com/?q=Rutamara+Bogor" target="_blank">GOOGLE MAPS</a>
 </div>
-</div>
 
-<div class="divider"></div>
+<div class="divider-light"></div>
 
-<!-- RESEPSI - VIDEO BACKGROUND -->
-<div class="vid-sec a-up">
-<video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="vid-overlay"></div>
-<div class="vid-inner event" style="padding:0">
+<div class="event" style="padding:0">
 <p class="label">SAVE OUR DATE</p>
 <div class="title">RESEPSI</div>
 <div class="date">JUMAT, 25 APRIL 2025</div>
@@ -204,9 +195,11 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="addr">Rutamara, Kota, Megamendung, Bogor Regency,<br>West Java 16770</div>
 <a class="btn-outline" href="https://maps.google.com/?q=Rutamara+Bogor" target="_blank">GOOGLE MAPS</a>
 </div>
+
+</div>
 </div>
 
-<!-- DRESSCODE - VIDEO BACKGROUND -->
+<!-- DRESSCODE - VIDEO SENDIRI -->
 <div class="vid-sec a-up">
 <video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
 <div class="vid-overlay"></div>
@@ -273,7 +266,7 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<!-- THANK YOU - VIDEO BACKGROUND -->
+<!-- THANK YOU - VIDEO SENDIRI -->
 <div class="vid-sec a-up" style="padding-bottom:50px">
 <video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
 <div class="vid-overlay"></div>
