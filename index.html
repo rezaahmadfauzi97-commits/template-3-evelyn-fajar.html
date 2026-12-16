@@ -8,7 +8,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
 html{scroll-behavior:smooth;overflow-x:hidden !important;width:100%;background:#0A0A0A}
-body{font-family:'Inter',sans-serif;background:#0E0E0E;color:#EDEDED;text-align:center;overflow-x:hidden !important;padding-bottom:20px;width:100%;max-width:430px;margin:0 auto;position:relative}
+body{font-family:'Inter',sans-serif;background:#0E0E0E;color:#EDEDED;text-align:center;overflow-x:hidden !important;padding-bottom:0;width:100%;max-width:430px;margin:0 auto;position:relative}
 body.locked{overflow:hidden}
 img,video{max-width:100%}
 .small-label{font-size:10px;letter-spacing:3px;font-weight:700;color:#B8A88A}
@@ -29,9 +29,16 @@ img,video{max-width:100%}
 .cover-card b{font-size:16px;color:#fff}
 .cover-card p{font-size:11px;line-height:1.6;color:#ccc;margin-top:6px}
 .cover-btn{background:#EDEDED;color:#000;border:none;border-radius:100px;padding:13px 28px;font-weight:700;font-size:13px;margin-top:14px;cursor:pointer;width:100%}
+/* === 1 VIDEO GEDE DARI OPENING SAMPE AKHIR! === */
+.main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:#000}
+.main-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.main-bg .main-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.main-wrap{position:relative;z-index:1}
+.opening{min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 40px;text-align:center}
+.opening h2{font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1.1}
 .section{padding:32px 22px;text-align:center}
 .section h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:#fff}
-.section p{font-size:13px;line-height:1.7;color:#bbb}
+.section p{font-size:13px;line-height:1.7;color:#ddd}
 .couple-full{position:relative;width:100%;height:480px;overflow:hidden}
 .couple-full img{width:100%;height:100%;object-fit:cover;display:block}
 .couple-full .grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 85%,rgba(0,0,0,.95) 100%)}
@@ -40,10 +47,6 @@ img,video{max-width:100%}
 .couple-full .info .name{font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin:6px 0;line-height:1.1}
 .couple-full .info .parent{font-size:12px;line-height:1.6;color:#ccc}
 .couple-full .info .ig{display:inline-block;background:#EDEDED;color:#000;font-size:11px;font-weight:700;padding:6px 14px;border-radius:100px;margin-top:10px}
-.vid-sec{position:relative;overflow:hidden;padding:44px 22px;text-align:center;background:#000}
-.vid-sec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
-.vid-sec .vid-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55)}
-.vid-sec .vid-inner{position:relative;z-index:2}
 .save-box h3{font-family:'Playfair Display',serif;font-size:30px;color:#fff}
 .save-box .desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;line-height:1.6;color:#ddd;margin:14px 0}
 .save-count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
@@ -64,16 +67,17 @@ img,video{max-width:100%}
 .gallery img{width:100%;margin-bottom:10px;object-fit:cover;border-radius:10px;display:block}
 .gallery img:nth-child(odd){height:210px}
 .gallery img:nth-child(even){height:150px}
-input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;color:#fff}
-.wish{background:#1A1A1A;border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;text-align:left}
+input,select,textarea{width:100%;background:rgba(0,0,0,.6);border:1px solid #666;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;color:#fff;backdrop-filter:blur(4px)}
+.wish{background:rgba(0,0,0,.6);border:1px solid #555;border-radius:14px;padding:12px;margin-bottom:10px;text-align:left;backdrop-filter:blur(4px)}
 .wish b{font-size:13px;color:#fff}
-.wish p{font-size:13px;line-height:1.5;margin-top:4px;color:#ccc}
-.wish small{font-size:11px;color:#888}
-.gift-card{background:#1A1A1A;border:1px solid #444;border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.wish p{font-size:13px;line-height:1.5;margin-top:4px;color:#ddd}
+.wish small{font-size:11px;color:#aaa}
+.gift-card{background:rgba(0,0,0,.6);border:1px solid #666;border-radius:16px;padding:16px;margin-bottom:12px;text-align:center;backdrop-filter:blur(4px)}
 .gift-card b{font-size:15px;color:#fff}
-.gift-card p{font-size:13px;line-height:1.6;color:#bbb;margin:6px 0}
+.gift-card p{font-size:13px;line-height:1.6;color:#ddd;margin:6px 0}
 .copy-btn{background:#EDEDED;color:#000;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:12px;cursor:pointer;width:100%;margin-top:8px}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:100px;background:#EDEDED;color:#000;border:1px solid #fff;font-size:18px;cursor:pointer}
+.spacer{height:40px}
 /* === ANIMASI SUPER SLOW - 3 DETIK - UDAH JOS! === */
 @keyframes dropDown{from{opacity:0;transform:translateY(-80px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes riseUp{from{opacity:0;transform:translateY(80px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
@@ -123,13 +127,19 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<!-- OPENING + AYAT = 1 BACKGROUND VIDEO, AYAT CUMA 1X, GAK DOUBLE LAGI! -->
-<div class="vid-sec" style="padding:44px 22px 50px;min-height:100svh;display:flex;align-items:flex-end">
+<!-- 1 VIDEO GEDE DARI OPENING SAMPE AKHIR! NEMPEL DI BELAKANG! -->
+<div class="main-bg">
 <video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="vid-overlay" style="background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.65) 100%)"></div>
-<div class="vid-inner" style="width:100%">
+<div class="main-overlay"></div>
+</div>
+
+<div class="main-wrap">
+
+<!-- OPENING + AYAT -->
+<div class="opening">
+<div style="width:100%">
 <p class="small-label a-down">THE WEDDING OF</p>
-<h2 class="a-zoom" style="font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1.1;margin-top:8px">EVELYN & FAJAR</h2>
+<h2 class="a-zoom" style="margin-top:8px">EVELYN & FAJAR</h2>
 <p class="a-fade" style="font-size:10px;letter-spacing:2px;margin-top:8px;color:#EDEDED">JUMAT, 25 APRIL 2025</p>
 <p class="a-up" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.6;color:#fff;margin-top:22px">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <p class="a-fade" style="font-size:11px;letter-spacing:2px;color:#B8A88A;margin-top:12px">Q.S. Ar-Rum: 21</p>
@@ -160,11 +170,8 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<!-- SAVE THE DATE + AKAD + RESEPSI + DRESSCODE = 1 BACKGROUND VIDEO GEDE! -->
-<div class="vid-sec a-up">
-<video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="vid-overlay"></div>
-<div class="vid-inner">
+<!-- SAVE THE DATE + AKAD + RESEPSI + DRESSCODE - MASIH DI 1 VIDEO YANG SAMA! -->
+<div class="section">
 <div class="save-box a-down" style="padding:0">
 <p class="small-label">SAVE THE DATE</p>
 <h3 style="margin-top:8px">Save The Date</h3>
@@ -206,7 +213,6 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <p style="font-size:11px;letter-spacing:2px;color:#B8A88A">HITAM • PUTIH</p>
 </div>
 </div>
-</div>
 
 <div class="section a-up">
 <p class="small-label">OUR MOMENT</p>
@@ -240,7 +246,7 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 <div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div>
 <div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div>
 </div>
-<p style="font-size:11px;text-align:center;margin-top:10px;color:#888"><span id="wishCount">2</span> Ucapan Masuk</p>
+<p style="font-size:11px;text-align:center;margin-top:10px;color:#eee"><span id="wishCount">2</span> Ucapan Masuk</p>
 </div>
 </div>
 
@@ -262,19 +268,17 @@ input,select,textarea{width:100%;background:#1A1A1A;border:1px solid #444;border
 </div>
 </div>
 
-<!-- THANK YOU - VIDEO SENDIRI -->
-<div class="vid-sec a-up" style="padding-bottom:50px">
-<video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
-<div class="vid-overlay"></div>
-<div class="vid-inner section" style="padding:0">
+<!-- THANK YOU - MASIH DI VIDEO YANG SAMA! -->
+<div class="section a-up" style="padding-bottom:60px">
 <p class="small-label a-down">THANK YOU FOR YOUR ATTENDANCE</p>
 <h3 class="a-zoom" style="margin-top:8px">Thank You For<br>Your Attendance</h3>
 <p class="a-up" style="margin-top:10px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
 <p class="a-left" style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:18px">EVELYN & FAJAR</p>
 <p class="a-right" style="font-size:11px;letter-spacing:2px;color:#B8A88A;margin-top:6px">#FallingInLoveWithEvelynAndFajar</p>
 <div class="divider"></div>
-<p style="font-size:11px;color:#aaa">Undangan Website by undangandigital.id</p>
+<p style="font-size:11px;color:#ddd">Undangan Website by undangandigital.id</p>
 </div>
+
 </div>
 
 <script>
