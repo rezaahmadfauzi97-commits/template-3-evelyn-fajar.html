@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sender Kit - Barrazio & Shaqueena</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0A0A0A;color:#fff;text-align:center;max-width:430px;margin:0 auto;padding:0 0 60px;overflow-x:hidden}
+.top{padding:28px 22px 10px}
+.top .label{font-size:10px;letter-spacing:3px;color:#aaa;font-weight:700}
+.top h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;line-height:1.1;margin:10px 0 6px}
+.top p{font-size:12px;line-height:1.6;color:#ccc}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:16px;margin:14px 22px;text-align:left}
+.card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;margin-bottom:6px}
+.card p{font-size:12px;line-height:1.6;color:#ccc}
+input,textarea,select{width:100%;background:#000;border:1px solid #444;border-radius:12px;padding:12px;margin-top:8px;color:#fff;font-family:inherit;font-size:13px}
+textarea{resize:vertical;min-height:90px}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:13px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;margin-top:10px}
+.btn-outline{width:100%;background:transparent;color:#fff;border:1px solid #fff;padding:12px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px}
+.btn-small{background:#fff;color:#000;border:none;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:700;cursor:pointer}
+.btn-wa{background:#fff;color:#000;border:none;padding:8px 12px;border-radius:100px;font-size:11px;font-weight:700;cursor:pointer}
+.chip{display:inline-block;background:#222;border:1px solid #444;color:#fff;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:700;cursor:pointer;margin:4px 4px 0 0}
+.chip.active{background:#fff;color:#000}
+.guest{background:#111;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 22px;text-align:left;display:flex;gap:10px;align-items:flex-start}
+.guest b{font-size:13px}
+.guest p{font-size:11px;color:#aaa;word-break:break-all;line-height:1.5;margin-top:3px}
+.guest .num{width:28px;height:28px;border-radius:100px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.badge{display:inline-block;background:#fff;color:#000;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:1px}
+.preview{background:#000;border:1px solid #333;border-radius:14px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;line-height:1.6;color:#ddd;text-align:left}
+.divider{width:50px;height:1px;background:#fff;margin:18px auto;opacity:.4}
+.small{font-size:11px;color:#aaa;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="top">
+<p class="label">SENDER KIT</p>
+<h1>BARRAZIO &<br>SHAQUEENA</h1>
+<p>Kirim ke 100 tamu cuma 10 menit!<br>Tempel daftar tamu, langsung jadi link personal <b style="color:#fff">?to=Nama Tamu</b></p>
+<div style="margin-top:12px"><span class="badge">BONUS GRATIS</span></div>
+</div>
+
+<!-- STEP 1 : LINK DASAR -->
+<div class="card">
+<h3>1. Link Undangan Kamu</h3>
+<p>Tempel link undangan kamu di sini. Contoh:<br><span style="color:#fff">https://namamu.github.io/undangan</span></p>
+<input id="baseLink" placeholder="https://namamu.github.io/undangan" value="">
+<button class="btn" onclick="simpanLink()">SIMPAN LINK</button>
+<p class="small" style="margin-top:8px">Link akan dipakai buat bikin link personal tiap tamu.</p>
+</div>
+
+<!-- STEP 2 : TEMPLATE -->
+<div class="card">
+<h3>2. Template WA - Tinggal Copy</h3>
+<p>Pilih gaya bahasa, langsung jadi pesan WA nya.</p>
+<div style="margin-top:10px">
+<span class="chip active" id="chipFormal" onclick="setTemplate('formal')">1. Formal</span>
+<span class="chip" id="chipSantai" onclick="setTemplate('santai')">2. Santai</span>
+<span class="chip" id="chipKeluarga" onclick="setTemplate('keluarga')">3. Keluarga</span>
+</div>
+<div class="preview" id="previewTemplate">Assalamualaikum Wr. Wb.
+Yth. Bapak/Ibu/Saudara/i
+
+Tanpa mengurangi rasa hormat, kami mengundang Anda ke pernikahan Barrazio & Shaqueena.
+
+Buka undangan: [LINK]?to=[NAMA TAMU]
+
+Terima kasih 🤍</div>
+<button class="btn" onclick="copyTemplate()">SALIN TEMPLATE</button>
+</div>
+
+<!-- STEP 3 : DAFTAR TAMU -->
+<div class="card">
+<h3>3. Tempel Daftar Tamu Sekaligus</h3>
+<p>Tempel nama tamu, 1 baris = 1 tamu. Contoh:<br>Kak Titi<br>Koji<br>Keluarga Besar</p>
+<textarea id="guestInput" placeholder="Kak Titi&#10;Koji&#10;Keluarga Besar&#10;..."></textarea>
+<button class="btn" onclick="tambahTamu()">TAMBAH SEMUA TAMU KE DAFTAR</button>
+<button class="btn-outline" onclick="contohTamu()">ISI CONTOH DULU</button>
+</div>
+
+<div style="padding:0 22px;text-align:left;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:12px;font-weight:700"><span id="totalTamu">0</span> Tamu • <span id="totalKirim">0</span> Terkirim</p>
+<button class="btn-small" onclick="copySemua()">SALIN SEMUA LINK</button>
+</div>
+
+<div id="guestList"></div>
+
+<div style="padding:0 22px">
+<button class="btn-outline" onclick="resetSemua()">HAPUS SEMUA TAMU</button>
+</div>
+
+<div class="divider"></div>
+<p style="font-size:11px;color:#ccc;padding:0 22px">Sender Kit by Barrazio & Shaqueena<br>BLACK WHITE • Undangan Digital</p>
+
+<script>
+let baseLink = "";
+let templateType = "formal";
+let guests = [];
+
+function getTemplate(nama, link){
+  if(templateType==="formal"){
+    return `Assalamualaikum Wr. Wb.\nYth. ${nama}\n\nTanpa mengurangi rasa hormat, kami mengundang Anda ke pernikahan Barrazio & Shaqueena.\n\nBuka undangan: ${link}\n\nTerima kasih 🤍`;
+  }
+  if(templateType==="santai"){
+    return `Halo ${nama}! Assalamualaikum~\nTanpa mengurangi rasa hormat, kami mengundang kamu ke pernikahan Barrazio & Shaqueena ya...\n\nBuka di sini: ${link}\nDitunggu kehadiran nya!`;
+  }
+  return `Assalamualaikum Wr. Wb. ${nama} tercinta,\nTanpa mengurangi rasa hormat kami mengundang Anda ke pernikahan Barrazio & Shaqueena.\n\nBuka undangan: ${link}\n\nHangat, sopan & penuh doa 🤍`;
+}
+function updatePreview(){
+  let exLink = baseLink ? baseLink + "?to=[NAMA TAMU]" : "[LINK]?to=[NAMA TAMU]";
+  document.getElementById('previewTemplate').innerText = getTemplate("[NAMA TAMU]", exLink);
+}
+function setTemplate(t){
+  templateType = t;
+  document.getElementById('chipFormal').classList.remove('active');
+  document.getElementById('chipSantai').classList.remove('active');
+  document.getElementById('chipKeluarga').classList.remove('active');
+  if(t==="formal") document.getElementById('chipFormal').classList.add('active');
+  if(t==="santai") document.getElementById('chipSantai').classList.add('active');
+  if(t==="keluarga") document.getElementById('chipKeluarga').classList.add('active');
+  updatePreview(); render();
+}
+function simpanLink(){
+  let v = document.getElementById('baseLink').value.trim().replace(/\/$/,"");
+  if(!v){ alert("Tempel link undangan dulu coy!"); return; }
+  baseLink = v;
+  alert("Link tersimpan! Sekarang tinggal tambah tamu.");
+  updatePreview(); render();
+}
+function contohTamu(){
+  document.getElementById('guestInput').value = "Kak Titi\nKoji\nKeluarga Besar\nBestie Shaqueena\nTeman Kerja Barrazio";
+}
+function tambahTamu(){
+  if(!baseLink){ alert("Simpan link dulu di Step 1!"); return; }
+  let raw = document.getElementById('guestInput').value.trim();
+  if(!raw){ alert("Tempel nama tamu dulu!"); return; }
+  let names = raw.split("\n").map(s=>s.trim()).filter(Boolean);
+  names.forEach(n=>{
+    if(!guests.find(g=>g.nama===n)){
+      guests.push({nama:n, kirim:false});
+    }
+  });
+  document.getElementById('guestInput').value="";
+  render();
+  alert(names.length + " tamu udah ditambah! Tinggal kirim via WA!");
+}
+function makeLink(nama){
+  return baseLink + "?to=" + encodeURIComponent(nama);
+}
+function render(){
+  let wrap = document.getElementById('guestList');
+  wrap.innerHTML="";
+  guests.forEach((g,i)=>{
+    let link = makeLink(g.nama);
+    let msg = getTemplate(g.nama, link);
+    let div = document.createElement('div');
+    div.className="guest";
+    div.innerHTML = `<div class="num">${i+1}</div><div style="flex:1"><b>${g.nama}</b> ${g.kirim?'<span style="background:#fff;color:#000;font-size:10px;padding:2px 8px;border-radius:100px;font-weight:700">TERKIRIM</span>':''}<p>${link}</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn-wa" onclick="kirimWA(${i})">KIRIM VIA WA</button><button class="btn-small" onclick="salinLink(${i})">SALIN LINK</button><button class="btn-small" onclick="salinPesan(${i})" style="background:transparent;color:#fff;border:1px solid #fff">SALIN PESAN</button></div></div>`;
+    wrap.appendChild(div);
+  });
+  document.getElementById('totalTamu').innerText = guests.length;
+  document.getElementById('totalKirim').innerText = guests.filter(g=>g.kirim).length;
+  updatePreview();
+}
+function kirimWA(i){
+  let g = guests[i];
+  let link = makeLink(g.nama);
+  let msg = encodeURIComponent(getTemplate(g.nama, link));
+  guests[i].kirim = true;
+  render();
+  window.open("https://wa.me/?text="+msg, "_blank");
+}
+function salinLink(i){
+  navigator.clipboard.writeText(makeLink(guests[i].nama)).then(()=>alert("Link "+guests[i].nama+" ke-copy!"));
+}
+function salinPesan(i){
+  let g = guests[i];
+  navigator.clipboard.writeText(getTemplate(g.nama, makeLink(g.nama))).then(()=>alert("Pesan buat "+g.nama+" ke-copy!"));
+}
+function copyTemplate(){
+  navigator.clipboard.writeText(document.getElementById('previewTemplate').innerText).then(()=>alert("Template ke-copy!"));
+}
+function copySemua(){
+  if(!guests.length){ alert("Belum ada tamu!"); return; }
+  let all = guests.map(g=> g.nama + " - " + makeLink(g.nama)).join("\n");
+  navigator.clipboard.writeText(all).then(()=>alert("Semua link ke-copy! Tinggal tempel di Excel / WA!"));
+}
+function resetSemua(){
+  if(!confirm("Hapus semua tamu?")) return;
+  guests=[]; render();
+}
+updatePreview(); render();
+</script>
+</body>
+</html>
