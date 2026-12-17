@@ -7,17 +7,17 @@
 <title>Barrazio & Shaqueena - The Wedding</title>
 <meta property="og:title" content="Barrazio & Shaqueena - The Wedding">
 <meta property="og:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Sabtu, 20 Juni 2027">
-<meta property="og:image" content="https://template-3-evelyn-fajarhtml-gh8g.vercel.app/og.JPG?v=3">
-<meta property="og:image:secure_url" content="https://template-3-evelyn-fajarhtml-gh8g.vercel.app/og.JPG?v=3">
+<meta property="og:image" content="https://template-3-evelyn-fajarhtml.vercel.app/og.JPG?v=3">
+<meta property="og:image:secure_url" content="https://template-3-evelyn-fajarhtml.vercel.app/og.JPG?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://template-3-evelyn-fajarhtml-gh8g.vercel.app/">
+<meta property="og:url" content="https://template-3-evelyn-fajarhtml.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Barrazio & Shaqueena - The Wedding">
 <meta name="twitter:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
-<meta name="twitter:image" content="https://template-3-evelyn-fajarhtml-gh8g.vercel.app/og.JPG?v=3">
+<meta name="twitter:image" content="https://template-3-evelyn-fajarhtml.vercel.app/og.JPG?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
@@ -33,8 +33,7 @@ img,video{max-width:100%}
 a[href^="tel"]{color:#FFD700 !important;text-decoration:none !important;-webkit-text-fill-color:#FFD700}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 36px;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.6s ease;background:#000}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
-.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.cover-img-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
 .cover-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.82) 75%,rgba(0,0,0,.96) 100%)}
 .cover-content{position:relative;z-index:2;text-align:center;width:100%;padding:0 24px 10px}
 .cover-content .top{font-size:10px;letter-spacing:3px;color:#EDEDED}
@@ -45,7 +44,7 @@ a[href^="tel"]{color:#FFD700 !important;text-decoration:none !important;-webkit-
 .cover-card p{font-size:11px;line-height:1.6;color:#ccc;margin-top:6px}
 .cover-btn{background:#EDEDED;color:#000;border:none;border-radius:100px;padding:13px 28px;font-weight:700;font-size:13px;margin-top:14px;cursor:pointer;width:100%}
 .main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:#000}
-.main-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.main-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .main-bg .main-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .main-wrap{position:relative;z-index:1}
 .opening{min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 40px;text-align:center}
@@ -112,26 +111,19 @@ input,select,textarea{width:100%;background:rgba(0,0,0,.6);border:1px solid #666
 .anim-zoom{animation:zoomIn 3s cubic-bezier(.22,1,.36,1) both}
 .anim-fade{animation:fadeIn 3.2s ease both}
 .d1{animation-delay:.5s}.d2{animation-delay:1.4s}.d3{animation-delay:2.3s}.d4{animation-delay:3.2s}.d5{animation-delay:4.1s}
-.a-fade{opacity:0}
-.a-fade.show{animation:fadeIn 3.2s cubic-bezier(.22,1,.36,1) both}
-.a-up{opacity:0}
-.a-up.show{animation:riseUp 3s cubic-bezier(.22,1,.36,1) both}
-.a-left{opacity:0}
-.a-left.show{animation:slideLeft 3s cubic-bezier(.22,1,.36,1) both}
-.a-right{opacity:0}
-.a-right.show{animation:slideRight 3s cubic-bezier(.22,1,.36,1) both}
-.a-zoom{opacity:0}
-.a-zoom.show{animation:zoomIn 3s cubic-bezier(.22,1,.36,1) both}
-.a-down{opacity:0}
-.a-down.show{animation:dropDown 3s cubic-bezier(.22,1,.36,1) both}
+.a-fade{opacity:0}.a-fade.show{animation:fadeIn 3.2s cubic-bezier(.22,1,.36,1) both}
+.a-up{opacity:0}.a-up.show{animation:riseUp 3s cubic-bezier(.22,1,.36,1) both}
+.a-left{opacity:0}.a-left.show{animation:slideLeft 3s cubic-bezier(.22,1,.36,1) both}
+.a-right{opacity:0}.a-right.show{animation:slideRight 3s cubic-bezier(.22,1,.36,1) both}
+.a-zoom{opacity:0}.a-zoom.show{animation:zoomIn 3s cubic-bezier(.22,1,.36,1) both}
+.a-down{opacity:0}.a-down.show{animation:dropDown 3s cubic-bezier(.22,1,.36,1) both}
 </style>
 </head>
 <body class="locked">
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 <div id="cover">
-<img class="cover-img-fallback" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800">
-<video class="cover-video" autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
+<video class="cover-video" autoplay muted loop playsinline preload="auto" poster="og.JPG"><source src="video.mp4" type="video/mp4"></video>
 <div class="cover-overlay"></div>
 <div class="cover-content">
 <p class="top anim-down d1">THE WEDDING OF</p>
@@ -146,12 +138,11 @@ input,select,textarea{width:100%;background:rgba(0,0,0,.6);border:1px solid #666
 </div>
 </div>
 <div class="main-bg">
-<video autoplay muted loop playsinline preload="auto"><source src="video.mp4" type="video/mp4"></video>
+<video autoplay muted loop playsinline preload="auto" poster="og.JPG"><source src="video.mp4" type="video/mp4"></video>
 <div class="main-overlay"></div>
 </div>
 <div class="main-wrap">
-<div class="opening">
-<div style="width:100%">
+<div class="opening"><div style="width:100%">
 <p class="small-label a-down">THE WEDDING OF</p>
 <h2 class="a-zoom shimmer-gold float-slow" style="margin-top:8px">BARRAZIO &<br>SHAQUEENA</h2>
 <div class="divider line-grow" style="margin:16px auto"></div>
@@ -160,120 +151,33 @@ input,select,textarea{width:100%;background:rgba(0,0,0,.6);border:1px solid #666
 <p class="a-fade glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:12px">Q.S. Ar-Rum: 21</p>
 <div class="divider-light"></div>
 <p class="a-up" style="font-size:13px;line-height:1.7;color:#ddd">Dua hati yang dipertemukan bukan karena kebetulan, tapi karena Allah sudah menuliskan nama kita di langit yang sama.</p>
-</div>
-</div>
-<div class="couple-full a-left">
-<img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800">
-<div class="grad"></div>
-<div class="info">
-<p class="label">THE BRIDE</p>
-<div class="name a-up">Shaqueena Aurelia<br>Putri</div>
-<p class="parent">Putri Pertama Dari<br>Bapak Andhika Pradana & Ibu Sari Dewi Lestari</p>
-<span class="ig">@shaqueena.aurelia</span>
-</div>
-</div>
-<div class="couple-full a-right">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800">
-<div class="grad"></div>
-<div class="info">
-<p class="label">THE GROOM</p>
-<div class="name a-up">Barrazio Alvaro<br>Pratama</div>
-<p class="parent">Putra Kedua Dari<br>Bapak Hendra Pratama & Ibu Maya Kartika</p>
-<span class="ig">@barrazio.alvaro</span>
-</div>
-</div>
+</div></div>
+<div class="couple-full a-left"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800"><div class="grad"></div><div class="info"><p class="label">THE BRIDE</p><div class="name a-up">Shaqueena Aurelia<br>Putri</div><p class="parent">Putri Pertama Dari<br>Bapak Andhika Pradana & Ibu Sari Dewi Lestari</p><span class="ig">@shaqueena.aurelia</span></div></div>
+<div class="couple-full a-right"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800"><div class="grad"></div><div class="info"><p class="label">THE GROOM</p><div class="name a-up">Barrazio Alvaro<br>Pratama</div><p class="parent">Putra Kedua Dari<br>Bapak Hendra Pratama & Ibu Maya Kartika</p><span class="ig">@barrazio.alvaro</span></div></div>
 <div class="section">
-<div class="save-box a-down" style="padding:0">
-<p class="small-label">SAVE THE DATE</p>
-<h3 class="shimmer-gold" style="margin-top:8px">Save The Date</h3>
-<p class="desc">"Pernikahan adalah ibadah, dan setiap ibadah itu bermakna ketika kita menjalaninya dengan penuh cinta dan keikhlasan. Kami mengundangmu untuk menjadi saksi atas janji suci kami."</p>
-<div class="save-count a-zoom">
-<div><b id="d">00</b><span>HARI</span></div>
-<div><b id="h">00</b><span>JAM</span></div>
-<div><b id="m">00</b><span>MENIT</span></div>
-<div><b id="s">00</b><span>DETIK</span></div>
-</div>
-<a class="btn-gold" href="#" onclick="alert('Tanggal tersimpan!');return false">SIMPAN TANGGAL</a>
-</div>
+<div class="save-box a-down"><p class="small-label">SAVE THE DATE</p><h3 class="shimmer-gold" style="margin-top:8px">Save The Date</h3><p class="desc">"Pernikahan adalah ibadah, dan setiap ibadah itu bermakna ketika kita menjalaninya dengan penuh cinta dan keikhlasan. Kami mengundangmu untuk menjadi saksi atas janji suci kami."</p><div class="save-count a-zoom"><div><b id="d">00</b><span>HARI</span></div><div><b id="h">00</b><span>JAM</span></div><div><b id="m">00</b><span>MENIT</span></div><div><b id="s">00</b><span>DETIK</span></div></div><a class="btn-gold" href="#" onclick="alert('Tanggal tersimpan!');return false">SIMPAN TANGGAL</a></div>
 <div class="divider-light"></div>
-<div class="event a-left" style="padding:0">
-<p class="label">SAVE OUR DATE</p>
-<div class="title shimmer-gold">AKAD</div>
-<div class="date">SABTU, 20 JUNI 2027</div>
-<div class="time">09.00 - 11.00 WIB</div>
-<div class="place">THE MAJESTIC, BANDUNG</div>
-<div class="addr">Jl. Braga No. 88, Braga, Sumur Bandung,<br>Kota Bandung, Jawa Barat 40111</div>
-<a class="btn-outline" href="https://maps.google.com/?q=The+Majestic+Bandung+Braga" target="_blank">GOOGLE MAPS</a>
-</div>
+<div class="event a-left"><p class="label">SAVE OUR DATE</p><div class="title shimmer-gold">AKAD</div><div class="date">SABTU, 20 JUNI 2027</div><div class="time">09.00 - 11.00 WIB</div><div class="place">THE MAJESTIC, BANDUNG</div><div class="addr">Jl. Braga No. 88, Braga, Sumur Bandung,<br>Kota Bandung, Jawa Barat 40111</div><a class="btn-outline" href="https://maps.google.com/?q=The+Majestic+Bandung+Braga" target="_blank">GOOGLE MAPS</a></div>
 <div class="divider-light"></div>
-<div class="event a-right" style="padding:0">
-<p class="label">SAVE OUR DATE</p>
-<div class="title shimmer-gold">RESEPSI</div>
-<div class="date">SABTU, 20 JUNI 2027</div>
-<div class="time">18.00 - 21.00 WIB</div>
-<div class="place">THE HERMES PALACE, BANDUNG</div>
-<div class="addr">Jl. Dago Pakar No. 12, Dago, Coblong,<br>Kota Bandung, Jawa Barat 40135</div>
-<a class="btn-outline" href="https://maps.google.com/?q=Hermes+Palace+Bandung+Dago" target="_blank">GOOGLE MAPS</a>
-</div>
+<div class="event a-right"><p class="label">SAVE OUR DATE</p><div class="title shimmer-gold">RESEPSI</div><div class="date">SABTU, 20 JUNI 2027</div><div class="time">18.00 - 21.00 WIB</div><div class="place">THE HERMES PALACE, BANDUNG</div><div class="addr">Jl. Dago Pakar No. 12, Dago, Coblong,<br>Kota Bandung, Jawa Barat 40135</div><a class="btn-outline" href="https://maps.google.com/?q=Hermes+Palace+Bandung+Dago" target="_blank">GOOGLE MAPS</a></div>
 <div class="divider-light"></div>
-<div class="dress a-up" style="padding:0">
-<p class="small-label">DRESSCODE</p>
-<h3 class="shimmer-gold" style="margin-top:8px;font-family:'Playfair Display',serif;font-size:28px">Dresscode</h3>
-<p style="margin-top:8px;color:#ddd">Mau ngingetin pake dresscode pake hitam putih ya!</p>
-<div class="dots"><span></span><span></span></div>
-<p style="font-size:11px;letter-spacing:2px;color:#B8A88A">HITAM • PUTIH</p>
+<div class="dress a-up"><p class="small-label">DRESSCODE</p><h3 class="shimmer-gold" style="margin-top:8px;font-family:'Playfair Display',serif;font-size:28px">Dresscode</h3><p style="margin-top:8px;color:#ddd">Mau ngingetin pake dresscode pake hitam putih ya!</p><div class="dots"><span></span><span></span></div><p style="font-size:11px;letter-spacing:2px;color:#B8A88A">HITAM • PUTIH</p></div>
 </div>
-</div>
-<div class="section a-up">
-<p class="small-label">OUR MOMENT</p>
-<h3 class="shimmer-gold" style="margin-top:8px">Our Moment</h3>
-<p style="margin-top:8px">"It was created to fill your time, and I use all the time in my life to love you."</p>
-<p style="font-size:11px;margin-top:8px;color:#B8A88A">Photo Video by Barrazio & Shaqueena</p>
-</div>
-<div class="gallery a-zoom">
-<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600">
-<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600">
-<img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600">
-<img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600">
-<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600">
-<img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600">
-<img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600">
-</div>
-<div class="section a-left">
-<p class="small-label">RSVP & WISHES</p>
-<h3 class="shimmer-gold" style="margin-top:8px">RSVP & Wishes</h3>
-<p style="margin-top:8px">Bagi tamu undangan yang akan hadir di acara pernikahan, mohon untuk mengisi konfirmasi kehadiran dengan mengisi form berikut.</p>
-</div>
+<div class="section a-up"><p class="small-label">OUR MOMENT</p><h3 class="shimmer-gold" style="margin-top:8px">Our Moment</h3><p style="margin-top:8px">"It was created to fill your time, and I use all the time in my life to love you."</p><p style="font-size:11px;margin-top:8px;color:#B8A88A">Photo Video by Barrazio & Shaqueena</p></div>
+<div class="gallery a-zoom"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600"></div>
+<div class="section a-left"><p class="small-label">RSVP & WISHES</p><h3 class="shimmer-gold" style="margin-top:8px">RSVP & Wishes</h3><p style="margin-top:8px">Bagi tamu undangan yang akan hadir di acara pernikahan, mohon untuk mengisi konfirmasi kehadiran dengan mengisi form berikut.</p></div>
 <div class="a-up" style="padding:0 22px">
-<input id="nama" placeholder="Nama">
-<textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
+<input id="nama" placeholder="Nama"><textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
 <select id="hadir"><option value="hadir">Hadir - Konfirmasi Kehadiran</option><option value="ragu">InsyaAllah Hadir</option><option value="tidak">Maaf, Tidak Bisa Hadir</option></select>
 <button onclick="kirimRSVP()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:14px;border-radius:100px;font-weight:700">KIRIM</button>
-<div style="margin-top:18px;text-align:left">
-<div id="wishList">
-<div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div>
-<div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div>
+<div style="margin-top:18px;text-align:left"><div id="wishList"><div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div><div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div></div><p style="font-size:11px;text-align:center;margin-top:10px;color:#eee"><span id="wishCount">2</span> Ucapan Masuk</p></div>
 </div>
-<p style="font-size:11px;text-align:center;margin-top:10px;color:#eee"><span id="wishCount">2</span> Ucapan Masuk</p>
-</div>
-</div>
-<div class="section a-right">
-<p class="small-label">WEDDING GIFT</p>
-<h3 class="shimmer-gold" style="margin-top:8px">Wedding Gift</h3>
-<p style="margin-top:8px">Tanpa mengurangi rasa hormat bagi tamu yang ingin memberikan tanda kasih, kami menyediakan nomor rekening berikut.</p>
-</div>
+<div class="section a-right"><p class="small-label">WEDDING GIFT</p><h3 class="shimmer-gold" style="margin-top:8px">Wedding Gift</h3><p style="margin-top:8px">Tanpa mengurangi rasa hormat bagi tamu yang ingin memberikan tanda kasih, kami menyediakan nomor rekening berikut.</p></div>
 <div class="a-up" style="padding:0 22px">
-<div class="gift-card"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;text-decoration:none !important;-webkit-text-fill-color:#FFD700">123 456 7890</b><br>a.n Shaqueena Aurelia Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Shaqueena')">SALIN</button></div>
-<div class="gift-card"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;text-decoration:none !important;-webkit-text-fill-color:#FFD700">987 654 3210</b><br>a.n Barrazio Alvaro Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Barrazio')">SALIN</button></div>
+<div class="gift-card"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;-webkit-text-fill-color:#FFD700">123 456 7890</b><br>a.n Shaqueena Aurelia Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Shaqueena')">SALIN</button></div>
+<div class="gift-card"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;-webkit-text-fill-color:#FFD700">987 654 3210</b><br>a.n Barrazio Alvaro Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Barrazio')">SALIN</button></div>
 <div class="gift-card"><b>Kirim Hadiah Fisik</b><p>Jl. Braga No. 88, Braga, Sumur Bandung,<br>Kota Bandung 40111</p><button class="copy-btn" onclick="copyGift('Jl. Braga No. 88, Braga, Bandung 40111','Alamat')">SALIN</button></div>
-<div style="margin-top:16px;text-align:left">
-<p style="font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;text-align:center">KONFIRMASI KIRIM KADO</p>
-<input id="kadoNama" placeholder="Tuliskan Nama Anda" style="margin-top:10px">
-<input id="kadoNominal" placeholder="Nominal Kado">
-<input id="kadoRek" placeholder="Rekening / Alamat Tujuan">
-<button onclick="kirimKado()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:13px;border-radius:100px;font-weight:700">KONFIRMASI VIA WHATSAPP</button>
-</div>
+<div style="margin-top:16px;text-align:left"><p style="font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;text-align:center">KONFIRMASI KIRIM KADO</p><input id="kadoNama" placeholder="Tuliskan Nama Anda" style="margin-top:10px"><input id="kadoNominal" placeholder="Nominal Kado"><input id="kadoRek" placeholder="Rekening / Alamat Tujuan"><button onclick="kirimKado()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:13px;border-radius:100px;font-weight:700">KONFIRMASI VIA WHATSAPP</button></div>
 </div>
 <div class="section a-up" style="padding-bottom:60px">
 <p class="small-label a-down">THANK YOU FOR YOUR ATTENDANCE</p>
@@ -281,8 +185,7 @@ input,select,textarea{width:100%;background:rgba(0,0,0,.6);border:1px solid #666
 <p class="a-up" style="margin-top:10px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
 <p class="a-left float-slow" style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:18px">BARRAZIO & SHAQUEENA</p>
 <p class="a-right glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:6px">#BarrazioShaqueenaForever</p>
-<div class="divider line-grow"></div>
-<p style="font-size:11px;color:#ddd">Undangan Website by undangandigital.id</p>
+<div class="divider line-grow"></div><p style="font-size:11px;color:#ddd">Undangan Website by undangandigital.id</p>
 </div>
 </div>
 <script>
