@@ -142,7 +142,8 @@ input::placeholder,textarea::placeholder{color:#bbb}
 .end-right img{right:0}
 .end-curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.78))}
 .end-left:after{border-right:1px solid rgba(255,215,0,.4)}
-.penutup-isi{position:relative;z-index:3;width:100%}
+.penutup-isi{position:relative;z-index:3;width:100%;opacity:0;transform:translateY(36px);transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.16,1,.3,1)}
+.penutup-slide.text-show .penutup-isi{opacity:1;transform:translateY(0)}
 .penutup-isi h3{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;line-height:1.2;color:#fff}
 .penutup-isi p{font-size:13px;line-height:1.8;color:#eee}
 @keyframes dropDown{0%{opacity:0;transform:translateY(-36px);letter-spacing:10px}100%{opacity:1;transform:translateY(0);letter-spacing:3px}}
@@ -256,7 +257,7 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <img class="slide-foto dark-photo" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900">
 <div class="end-curtain end-left"><img id="eL" alt=""></div>
 <div class="end-curtain end-right"><img id="eR" alt=""></div>
-<div class="penutup-isi a-up">
+<div class="penutup-isi">
 <h3 class="shimmer-gold">Thank You For<br>Your Attendance</h3>
 <p style="margin-top:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
 <p class="float-slow" style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:22px">BARRAZIO & SHAQUEENA</p>
@@ -269,7 +270,7 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <script>
 let playing=false;let obs;let frameURL='';
 for(let i=0;i<10;i++){let s=document.createElement('span'),z=2+Math.random()*2.5;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.animationDuration=12+Math.random()*10+'s';s.style.animationDelay=-Math.random()*18+'s';document.getElementById('dust').appendChild(s)}
-function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-fade,.a-up,.a-left,.a-right,.a-zoom,.a-down').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)});let endObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&frameURL){document.getElementById('eL').src=frameURL;document.getElementById('eR').src=frameURL;setTimeout(()=>e.target.classList.add('closed'),600);endObs.disconnect()}})},{threshold:.55});endObs.observe(document.getElementById('penutup'));}
+function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-fade,.a-up,.a-left,.a-right,.a-zoom,.a-down').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)});let endObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&frameURL){document.getElementById('eL').src=frameURL;document.getElementById('eR').src=frameURL;setTimeout(()=>e.target.classList.add('closed'),600);setTimeout(()=>e.target.classList.add('text-show'),3400);endObs.disconnect()}})},{threshold:.55});endObs.observe(document.getElementById('penutup'));}
 function bukaUndangan(){let m=document.getElementById('vM'),c=document.getElementById('vC');try{let cv=document.createElement('canvas');cv.width=c.videoWidth;cv.height=c.videoHeight;cv.getContext('2d').drawImage(c,0,0);frameURL=cv.toDataURL('image/jpeg',.85);document.getElementById('cL').src=frameURL;document.getElementById('cR').src=frameURL}catch(e){}if(m&&c){m.currentTime=c.currentTime;m.play().catch(()=>{})}requestAnimationFrame(()=>{document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');document.getElementById('musicBtn').classList.add('show');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,1800);setTimeout(()=>{document.getElementById('cover').style.display='none';if(c)c.pause()},3400);});}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
 function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';let u=document.getElementById('ucapan').value.trim();if(!u){alert('Isi ucapan dulu ya!');return}let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b><small> • Baru aja</small><p>'+u.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1;alert('Makasih '+n+'! Udah ke kirim');document.getElementById('nama').value='';document.getElementById('ucapan').value='';}
