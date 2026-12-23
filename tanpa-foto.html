@@ -18,12 +18,14 @@
 <meta name="twitter:title" content="Barrazio & Shaqueena - The Wedding">
 <meta name="twitter:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
 <meta name="twitter:image" content="https://template-3-evelyn-fajarhtml.vercel.app/og-tanpa-foto.png">
+<link rel="preload" as="video" href="video.mp4" type="video/mp4">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
 html{scroll-behavior:smooth;overflow-x:hidden !important;width:100%;background:#000}
 body{font-family:'Inter',sans-serif;background:#000;color:#EDEDED;text-align:center;overflow-x:hidden !important;width:100%;max-width:430px;margin:0 auto;position:relative}
 body.locked{overflow:hidden}
+img,video{max-width:100%}
 #dust{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:2;pointer-events:none;overflow:hidden}
 #dust span{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#FFE9A8,#C6A15B);opacity:0;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.35}85%{opacity:.2}100%{transform:translateY(-105dvh) translateX(24px);opacity:0}}
@@ -38,9 +40,25 @@ body.locked{overflow:hidden}
 .btn-outline{display:inline-block;background:transparent;color:#EDEDED;padding:10px 26px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px;border:1px solid #EDEDED;margin-top:14px}
 a[href^="tel"]{color:#FFD700 !important;text-decoration:none !important;-webkit-text-fill-color:#FFD700}
 .panel{background:rgba(0,0,0,.62);border:1px solid rgba(255,215,0,.22);border-radius:20px;padding:26px 20px;backdrop-filter:blur(8px)}
-#cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:36px 0;background:radial-gradient(circle at 50% 28%,rgba(198,161,91,.28),transparent 55%),linear-gradient(to bottom,#111 0%,#000 55%,#000 100%);transition:opacity 1.2s ease,transform 1.2s ease}
-#cover.hide{opacity:0;transform:translateX(-50%) translateY(-40px);pointer-events:none}
-.cover-content{position:relative;z-index:3;text-align:center;width:100%;padding:0 24px}
+#cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 36px;background:transparent;pointer-events:none}
+#cover .cover-content{pointer-events:auto}
+#cover.hide{pointer-events:none}
+#cover.hide .cover-content{opacity:0;transform:translateY(24px)}
+#cover.hide .cover-video,#cover.hide .cover-overlay{opacity:0 !important}
+.curtain{position:absolute;top:0;width:50.5%;height:100%;overflow:hidden;z-index:0;background:#000;transition:transform 2.2s cubic-bezier(.76,0,.24,1) .5s;will-change:transform}
+.curtain-left{left:0}
+.curtain-right{right:0}
+.curtain img{position:absolute;top:0;width:100vw;max-width:430px;height:100%;object-fit:cover;object-position:center top}
+.curtain-left img{left:0}
+.curtain-right img{right:0}
+.curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.96) 100%)}
+.curtain-left:after{border-right:1px solid rgba(255,215,0,.4)}
+#cover.hide .curtain-left{transform:translateX(-102%)}
+#cover.hide .curtain-right{transform:translateX(102%)}
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1;background:#000;opacity:0;transition:opacity .5s ease}
+.cover-video.ready{opacity:1}
+.cover-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.96) 100%);transition:opacity .5s ease}
+.cover-content{position:relative;z-index:3;text-align:center;width:100%;padding:0 24px 10px;transition:.6s ease}
 .cover-content .top{font-size:10px;letter-spacing:3px;color:#EDEDED}
 .cover-content h1{font-family:'Playfair Display',serif;font-size:32px;line-height:1.1;font-weight:500;margin:10px 0 6px;color:#fff}
 .cover-content .date{font-size:10px;letter-spacing:2px;color:#EDEDED}
@@ -48,9 +66,13 @@ a[href^="tel"]{color:#FFD700 !important;text-decoration:none !important;-webkit-
 .cover-card b{font-size:17px;color:#fff;font-family:'Playfair Display',serif}
 .cover-card p{font-size:11px;line-height:1.6;color:#ccc;margin-top:6px}
 .cover-btn{background:linear-gradient(135deg,#F5E7C1,#EDEDED);color:#000;border:none;border-radius:100px;padding:14px 28px;font-weight:700;font-size:12px;letter-spacing:2px;margin-top:14px;cursor:pointer;width:100%}
-.main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:radial-gradient(circle at 50% 20%,rgba(198,161,91,.22),transparent 55%),linear-gradient(to bottom,#111,#000 60%)}
-.main-wrap{position:relative;z-index:1}
-.opening{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:#000}
+.main-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;background:#000;opacity:0;transition:opacity 1.2s ease}
+.main-bg video.ready{opacity:1}
+.main-bg .main-overlay{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.main-wrap{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1s ease}
+body.opened .main-wrap{opacity:1;visibility:visible}
+.opening{min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 40px;text-align:center}
 .opening h2{font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1.1}
 .sweep-gold{background:linear-gradient(100deg,#fff 20%,#fff 38%,#FFD700 50%,#FFF3C4 56%,#fff 72%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;background-position:120% center}
 .sweep-gold.show{animation:sweepOnce 3.2s cubic-bezier(.22,1,.36,1) .4s both,zoomIn 1.8s cubic-bezier(.16,1,.3,1) both}
@@ -95,14 +117,21 @@ input::placeholder,textarea::placeholder{color:#bbb}
 .copy-btn{background:#EDEDED;color:#000;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:12px;cursor:pointer;width:100%;margin-top:8px}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:100px;background:#EDEDED;color:#000;border:1px solid #fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
 .music.show{opacity:1;pointer-events:auto}
-.slide-wrap{position:relative;min-height:100svh;overflow:hidden}
-.slide-teks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 24px 80px;text-align:center;opacity:0;animation:slideGanti 12s linear infinite}
-.slide-teks:nth-child(2){animation-delay:3s}
-.slide-teks:nth-child(3){animation-delay:6s}
-.slide-teks:nth-child(4){animation-delay:9s}
-@keyframes slideGanti{0%{opacity:0;transform:translateY(24px)}6%{opacity:1;transform:translateY(0)}25%{opacity:1;transform:translateY(0)}31%{opacity:0}100%{opacity:0}}
-.slide-teks h3{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;line-height:1.2;color:#fff}
-.slide-teks p{font-size:13px;line-height:1.8;color:#eee}
+.penutup-slide{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 24px 80px}
+.penutup-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.82));z-index:1}
+.end-curtain{position:absolute;top:0;width:50.5%;height:100%;overflow:hidden;z-index:2;background:#000;transition:transform 2.6s cubic-bezier(.76,0,.24,1);will-change:transform}
+.end-left{left:0;transform:translateX(-102%)}
+.end-right{right:0;transform:translateX(102%)}
+.penutup-slide.closed .end-left,.penutup-slide.closed .end-right{transform:translateX(0)}
+.end-curtain img{position:absolute;top:0;width:100vw;max-width:430px;height:100%;object-fit:cover;object-position:center top}
+.end-left img{left:0}
+.end-right img{right:0}
+.end-curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.78))}
+.end-left:after{border-right:1px solid rgba(255,215,0,.4)}
+.penutup-isi{position:relative;z-index:3;width:100%;opacity:0;transform:translateY(36px);transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.16,1,.3,1)}
+.penutup-slide.text-show .penutup-isi{opacity:1;transform:translateY(0)}
+.penutup-isi h3{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;line-height:1.2;color:#fff}
+.penutup-isi p{font-size:13px;line-height:1.8;color:#eee}
 @keyframes dropDown{0%{opacity:0;transform:translateY(-36px);letter-spacing:10px}100%{opacity:1;transform:translateY(0);letter-spacing:3px}}
 @keyframes riseUp{0%{opacity:0;transform:translateY(52px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes slideLeft{0%{opacity:0;transform:translateX(-52px)}100%{opacity:1;transform:translateX(0)}}
@@ -115,7 +144,7 @@ input::placeholder,textarea::placeholder{color:#bbb}
 @keyframes lineGrow{from{width:0;opacity:0}to{width:50px;opacity:1}}
 .shimmer-gold{background:linear-gradient(100deg,#fff 30%,#FFD700 45%,#fff 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
 .float-slow{animation:floatY 8s ease-in-out infinite}.glow-gold{animation:glowPulse 7s ease-in-out infinite}.line-grow{animation:lineGrow 2s cubic-bezier(.22,1,.36,1) both}
-.anim-down{animation:dropDown 2.4s cubic-bezier(.16,1,.3,1) both}.anim-up{animation:riseUp 2.4s cubic-bezier(.16,1,.3,1) both}.anim-zoom{animation:zoomIn 2.4s cubic-bezier(.16,1,.3,1) both}.anim-fade{animation:fadeIn 2.6s ease both}
+.anim-down{animation:dropDown 2.4s cubic-bezier(.16,1,.3,1) both}.anim-up{animation:riseUp 2.4s cubic-bezier(.16,1,.3,1) both}.anim-left{animation:slideLeft 2.4s cubic-bezier(.16,1,.3,1) both}.anim-right{animation:slideRight 2.4s cubic-bezier(.16,1,.3,1) both}.anim-zoom{animation:zoomIn 2.4s cubic-bezier(.16,1,.3,1) both}.anim-fade{animation:fadeIn 2.6s ease both}
 .d1{animation-delay:.3s}.d2{animation-delay:.9s}.d3{animation-delay:1.5s}.d4{animation-delay:2.1s}.d5{animation-delay:2.7s}
 .a-fade{opacity:0}.a-fade.show{animation:fadeIn 1.8s cubic-bezier(.16,1,.3,1) both}
 .a-up{opacity:0}.a-up.show{animation:riseUp 1.8s cubic-bezier(.16,1,.3,1) both}
@@ -123,19 +152,19 @@ input::placeholder,textarea::placeholder{color:#bbb}
 .a-right{opacity:0}.a-right.show{animation:slideRight 1.8s cubic-bezier(.16,1,.3,1) both}
 .a-zoom{opacity:0}.a-zoom.show{animation:zoomIn 1.8s cubic-bezier(.16,1,.3,1) both}
 .a-down{opacity:0}.a-down.show{animation:dropDown 1.8s cubic-bezier(.16,1,.3,1) both}
-.bg-video{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;object-fit:cover;z-index:0}
-#cover{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.75))}
-.main-bg{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7))}
 </style>
 </head>
 <body class="locked">
-<video class="bg-video" autoplay muted loop playsinline src="video.mp4"></video>
 <div id="dust"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 <div id="cover">
+<div class="curtain curtain-left"><img id="cL" alt=""></div>
+<div class="curtain curtain-right"><img id="cR" alt=""></div>
+<video id="vC" class="cover-video" autoplay muted loop playsinline preload="auto" oncanplay="this.classList.add('ready');this.play()"><source src="video.mp4" type="video/mp4"></video>
+<div class="cover-overlay"></div>
 <div class="cover-content">
-<div class="monogram big anim-zoom d1">B & S</div>
+<div class="monogram anim-zoom d1">B & S</div>
 <p class="top anim-down d1">THE WEDDING OF</p>
 <h1 class="anim-up d2 shimmer-gold float-slow">BARRAZIO &<br>SHAQUEENA</h1>
 <p class="date anim-fade d3">SABTU, 20 JUNI 2027</p>
@@ -143,7 +172,10 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <button class="cover-btn anim-up d5" onclick="bukaUndangan()">BUKA UNDANGAN</button>
 </div>
 </div>
-<div class="main-bg"></div>
+<div class="main-bg">
+<video id="vM" muted loop playsinline preload="auto" oncanplay="this.classList.add('ready')"><source src="video.mp4" type="video/mp4"></video>
+<div class="main-overlay"></div>
+</div>
 <div class="main-wrap">
 <div class="opening"><div style="width:100%">
 <div class="monogram a-zoom">B & S</div>
@@ -151,17 +183,17 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <h2 class="a-zoom sweep-gold" style="margin-top:8px">BARRAZIO &<br>SHAQUEENA</h2>
 <div class="divider line-grow" style="margin:16px auto"></div>
 <p class="a-fade" style="font-size:10px;letter-spacing:2px;margin-top:8px;color:#EDEDED">SABTU, 20 JUNI 2027</p>
-<p class="a-up" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.6;color:#fff;margin-top:22px">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+<p class="a-up" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.6;color:#fff;margin-top:22px;text-shadow:0 2px 18px rgba(0,0,0,.9)">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <p class="a-fade glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:12px">Q.S. Ar-Rum: 21</p>
 <div class="divider-light"></div>
-<p class="a-up" style="font-size:13px;line-height:1.7;color:#eee">Dua hati yang dipertemukan bukan karena kebetulan, tapi karena Allah sudah menuliskan nama kita di langit yang sama.</p>
+<p class="a-up" style="font-size:13px;line-height:1.7;color:#eee;text-shadow:0 2px 14px rgba(0,0,0,.9)">Dua hati yang dipertemukan bukan karena kebetulan, tapi karena Allah sudah menuliskan nama kita di langit yang sama.</p>
 </div></div>
 <div class="panel person a-left"><div class="monogram">S</div><p class="label">THE BRIDE</p><div class="name">Shaqueena Aurelia<br>Putri</div><p class="parent">Putri Pertama Dari<br>Bapak Andhika Pradana & Ibu Sari Dewi Lestari</p><span class="ig">@shaqueena.aurelia</span></div>
 <div class="panel person a-right"><div class="monogram">B</div><p class="label">THE GROOM</p><div class="name">Barrazio Alvaro<br>Pratama</div><p class="parent">Putra Kedua Dari<br>Bapak Hendra Pratama & Ibu Maya Kartika</p><span class="ig">@barrazio.alvaro</span></div>
 <div class="love-wrap">
 <p class="small-label a-down">LOVE STORY</p>
 <h3 class="a-zoom shimmer-gold" style="font-family:'Playfair Display',serif;font-size:32px;margin-top:8px">Our Love Story</h3>
-<p class="a-up" style="font-size:13px;line-height:1.7;color:#eee;margin-top:10px">"Cinta bukan tentang menemukan orang yang sempurna, tapi tentang melihat orang yang tidak sempurna dengan cara yang sempurna."</p>
+<p class="a-up" style="font-size:13px;line-height:1.7;color:#eee;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.9)">"Cinta bukan tentang menemukan orang yang sempurna, tapi tentang melihat orang yang tidak sempurna dengan cara yang sempurna."</p>
 <div class="love-item a-left"><div class="love-card"><p class="year">2021 • AWAL BERTEMU</p><h4>Pertemuan Pertama</h4><p>Tidak ada yang menyangka, pertemuan sederhana di sebuah kedai kopi di Bandung menjadi awal dari segalanya. Dari obrolan singkat, tumbuh rasa nyaman yang tidak pernah kami duga sebelumnya.</p></div></div>
 <div class="love-line"></div>
 <div class="love-item a-right"><div class="love-card"><p class="year">2023 • MENJALIN KASIH</p><h4>Tumbuh Bersama</h4><p>Dua tahun berjalan, kami belajar saling memahami, saling menguatkan di masa sulit, dan merayakan hal-hal kecil bersama. Di titik ini kami sadar, ini bukan sekadar rasa, ini rumah.</p></div></div>
@@ -179,7 +211,7 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <div class="divider-light"></div>
 <div class="panel dress a-up"><p class="small-label">DRESSCODE</p><h3 class="shimmer-gold" style="margin-top:8px;font-family:'Playfair Display',serif;font-size:28px">Dresscode</h3><p style="margin-top:8px;color:#eee">Kami dengan hormat mengharapkan Bapak/Ibu/Saudara/i berkenan mengenakan busana bernuansa hitam dan putih.</p><div class="dots"><span></span><span></span></div><p style="font-size:11px;letter-spacing:2px;color:#C9B896">HITAM • PUTIH</p></div>
 </div>
-<div class="section a-left"><p class="small-label">RSVP & WISHES</p><h3 class="shimmer-gold" style="margin-top:8px">RSVP & Wishes</h3><p style="margin-top:8px">Bagi tamu undangan yang akan hadir di acara pernikahan, mohon untuk mengisi konfirmasi kehadiran dengan mengisi form berikut.</p></div>
+<div class="section a-left"><p class="small-label">RSVP & WISHES</p><h3 class="shimmer-gold" style="margin-top:8px">RSVP & Wishes</h3><p style="margin-top:8px;text-shadow:0 2px 14px rgba(0,0,0,.9)">Bagi tamu undangan yang akan hadir di acara pernikahan, mohon untuk mengisi konfirmasi kehadiran dengan mengisi form berikut.</p></div>
 <div class="a-up" style="padding:0 22px">
 <input id="nama" placeholder="Nama"><textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
 <select id="hadir"><option value="hadir">Hadir - Konfirmasi Kehadiran</option><option value="ragu">InsyaAllah Hadir</option><option value="tidak">Maaf, Tidak Bisa Hadir</option></select>
@@ -187,25 +219,31 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <button onclick="kirimRSVP()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:14px;border-radius:100px;font-weight:700">KIRIM</button>
 <div style="margin-top:18px;text-align:left"><div id="wishList"><div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div><div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div></div><p style="font-size:11px;text-align:center;margin-top:10px;color:#eee"><span id="wishCount">2</span> Ucapan Masuk</p></div>
 </div>
-<div class="section a-right"><p class="small-label">WEDDING GIFT</p><h3 class="shimmer-gold" style="margin-top:8px">Wedding Gift</h3><p style="margin-top:8px">Tanpa mengurangi rasa hormat bagi tamu yang ingin memberikan tanda kasih, kami menyediakan nomor rekening berikut.</p></div>
+<div class="section a-right"><p class="small-label">WEDDING GIFT</p><h3 class="shimmer-gold" style="margin-top:8px">Wedding Gift</h3><p style="margin-top:8px;text-shadow:0 2px 14px rgba(0,0,0,.9)">Tanpa mengurangi rasa hormat bagi tamu yang ingin memberikan tanda kasih, kami menyediakan nomor rekening berikut.</p></div>
 <div class="a-up" style="padding:0 22px">
 <div class="gift-card"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;-webkit-text-fill-color:#FFD700">123 456 7890</b><br>a.n Shaqueena Aurelia Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Shaqueena')">SALIN</button></div>
 <div class="gift-card"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:22px;color:#FFD700 !important;-webkit-text-fill-color:#FFD700">987 654 3210</b><br>a.n Barrazio Alvaro Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Barrazio')">SALIN</button></div>
 <div class="gift-card"><b>Kirim Hadiah Fisik</b><p>Jl. Braga No. 88, Braga, Sumur Bandung,<br>Kota Bandung 40111</p><button class="copy-btn" onclick="copyGift('Jl. Braga No. 88, Braga, Bandung 40111','Alamat')">SALIN</button></div>
 <div style="margin-top:16px;text-align:left"><p style="font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;text-align:center">KONFIRMASI KIRIM KADO</p><input id="kadoNama" placeholder="Tuliskan Nama Anda" style="margin-top:10px"><input id="kadoNominal" placeholder="Nominal Kado"><input id="kadoRek" placeholder="Rekening / Alamat Tujuan"><button onclick="kirimKado()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:13px;border-radius:100px;font-weight:700">KONFIRMASI VIA WHATSAPP</button></div>
 </div>
-<div class="slide-wrap">
-<div class="slide-teks"><div class="monogram big">B & S</div><p style="letter-spacing:3px;font-size:11px;color:#C9B896">THE WEDDING OF</p></div>
-<div class="slide-teks"><h3 class="shimmer-gold">Thank You For<br>Your Attendance</h3><p style="margin-top:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p></div>
-<div class="slide-teks"><p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#fff">"Dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><p class="glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:14px">Q.S. Ar-Rum: 21</p></div>
-<div class="slide-teks"><p class="float-slow" style="font-family:'Playfair Display',serif;font-size:24px;color:#fff">BARRAZIO & SHAQUEENA</p><p class="glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:10px">#BarrazioShaqueenaForever</p><div class="divider"></div><p style="font-size:11px;color:#ddd">Undangan Website by undangandigital.id</p></div>
+<div class="penutup-slide" id="penutup">
+<div class="end-curtain end-left"><img id="eL" alt=""></div>
+<div class="end-curtain end-right"><img id="eR" alt=""></div>
+<div class="penutup-isi">
+<h3 class="shimmer-gold">Thank You For<br>Your Attendance</h3>
+<p style="margin-top:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+<p class="float-slow" style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:22px">BARRAZIO & SHAQUEENA</p>
+<p class="glow-gold" style="font-size:11px;letter-spacing:2px;color:#FFD700;margin-top:8px">#BarrazioShaqueenaForever</p>
+<div class="divider line-grow"></div>
+<p style="font-size:11px;color:#ddd">Undangan Website by undangandigital.id</p>
+</div>
 </div>
 </div>
 <script>
-let playing=false;let obs;
+let playing=false;let obs;let frameURL='';
 for(let i=0;i<10;i++){let s=document.createElement('span'),z=2+Math.random()*2.5;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.animationDuration=12+Math.random()*10+'s';s.style.animationDelay=-Math.random()*18+'s';document.getElementById('dust').appendChild(s)}
-function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-fade,.a-up,.a-left,.a-right,.a-zoom,.a-down').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)})}
-function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');document.getElementById('musicBtn').classList.add('show');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);setTimeout(()=>{document.getElementById('cover').style.display='none'},1400)}
+function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-fade,.a-up,.a-left,.a-right,.a-zoom,.a-down').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)});let endObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){let m=document.getElementById('vM');try{let cv=document.createElement('canvas');cv.width=m.videoWidth;cv.height=m.videoHeight;cv.getContext('2d').drawImage(m,0,0);frameURL=cv.toDataURL('image/jpeg',.85)}catch(err){}if(frameURL){document.getElementById('eL').src=frameURL;document.getElementById('eR').src=frameURL}setTimeout(()=>e.target.classList.add('closed'),600);setTimeout(()=>e.target.classList.add('text-show'),3400);endObs.disconnect()}})},{threshold:.55});endObs.observe(document.getElementById('penutup'));}
+function bukaUndangan(){let m=document.getElementById('vM'),c=document.getElementById('vC');try{let cv=document.createElement('canvas');cv.width=c.videoWidth;cv.height=c.videoHeight;cv.getContext('2d').drawImage(c,0,0);frameURL=cv.toDataURL('image/jpeg',.85);document.getElementById('cL').src=frameURL;document.getElementById('cR').src=frameURL}catch(e){}if(m&&c){m.currentTime=c.currentTime;m.play().catch(()=>{})}requestAnimationFrame(()=>{document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');document.body.classList.add('opened');document.getElementById('musicBtn').classList.add('show');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,1800);setTimeout(()=>{document.getElementById('cover').style.display='none';if(c)c.pause()},3400);});}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
 const SLUG='demo-bv01-tanpa-foto';
