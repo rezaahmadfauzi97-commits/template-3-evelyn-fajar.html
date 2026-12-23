@@ -123,9 +123,13 @@ input::placeholder,textarea::placeholder{color:#bbb}
 .a-right{opacity:0}.a-right.show{animation:slideRight 1.8s cubic-bezier(.16,1,.3,1) both}
 .a-zoom{opacity:0}.a-zoom.show{animation:zoomIn 1.8s cubic-bezier(.16,1,.3,1) both}
 .a-down{opacity:0}.a-down.show{animation:dropDown 1.8s cubic-bezier(.16,1,.3,1) both}
+.bg-video{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;object-fit:cover;z-index:0}
+#cover{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.75))}
+.main-bg{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7))}
 </style>
 </head>
 <body class="locked">
+<video class="bg-video" autoplay muted loop playsinline src="video.mp4"></video>
 <div id="dust"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
