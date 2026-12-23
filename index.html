@@ -240,6 +240,7 @@ input::placeholder,textarea::placeholder{color:#bbb}
 <div class="a-up" style="padding:0 22px">
 <input id="nama" placeholder="Nama"><textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
 <select id="hadir"><option value="hadir">Hadir - Konfirmasi Kehadiran</option><option value="ragu">InsyaAllah Hadir</option><option value="tidak">Maaf, Tidak Bisa Hadir</option></select>
+<select id="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option><option value="4">4 Orang</option><option value="5">5 Orang</option></select>
 <button onclick="kirimRSVP()" style="width:100%;background:#EDEDED;color:#000;border:none;padding:14px;border-radius:100px;font-weight:700">KIRIM</button>
 <div style="margin-top:18px;text-align:left"><div id="wishList"><div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div><div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div></div><p style="font-size:11px;text-align:center;margin-top:10px;color:#eee"><span id="wishCount">2</span> Ucapan Masuk</p></div>
 </div>
@@ -276,13 +277,13 @@ function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah 
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
 const SLUG='demo-bv01';
 const LABEL_HADIR={hadir:'Hadir',ragu:'InsyaAllah Hadir',tidak:'Tidak Bisa Hadir'};
-function tampilkanUcapan(n,h,p,prepend){
+function tampilkanUcapan(n,h,j,p,prepend){
   const list=document.getElementById('wishList');
   const d=document.createElement('div');
   d.className='wish';
   d.innerHTML='<b></b><small></small><p></p>';
   d.querySelector('b').textContent=n;
-  d.querySelector('small').textContent=' • '+(LABEL_HADIR[h]||h||'Baru aja');
+  d.querySelector('small').textContent=' • '+(LABEL_HADIR[h]||h||'Baru aja')+(j?' • '+j+' Orang':'');
   d.querySelector('p').textContent=p;
   if(prepend)list.prepend(d);else list.append(d);
 }
@@ -293,10 +294,11 @@ async function kirimRSVP(){
   const n=document.getElementById('nama').value.trim()||'Tamu';
   const u=document.getElementById('ucapan').value.trim();
   const h=document.getElementById('hadir').value;
+  const j=document.getElementById('jumlah').value;
   if(!u){alert('Isi ucapan dulu ya!');return}
   try{
-    await fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:SLUG,nama:n,hadir:LABEL_HADIR[h]||h,jumlah:'',pesan:u})});
-    tampilkanUcapan(n,h,u,true);
+    await fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:SLUG,nama:n,hadir:LABEL_HADIR[h]||h,jumlah:j,pesan:u})});
+    tampilkanUcapan(n,h,j,u,true);
     hitungUcapan();
     alert('Makasih '+n+'! Udah ke kirim');
     document.getElementById('nama').value='';
@@ -309,7 +311,7 @@ async function muatUcapan(){
     const j=await r.json();
     if(j.ok&&j.data.length){
       document.getElementById('wishList').innerHTML='';
-      j.data.forEach(d=>tampilkanUcapan(d.nama,d.hadir,d.pesan,false));
+      j.data.forEach(d=>tampilkanUcapan(d.nama,d.hadir,d.jumlah,d.pesan,false));
       hitungUcapan();
     }
   }catch(e){}
